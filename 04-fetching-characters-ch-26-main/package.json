@@ -1,0 +1,20 @@
+{
+  "type": "module",
+  "name": "01-ready-player-one-ch-26",
+  "version": "1.0.0",
+  "description": "[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/yP_F5mtU)",
+  "homepage": "https://github.com/Poggie-Teaching-Web-At-JAC/01-ready-player-one-ch-26#readme",
+  "bugs": {
+    "url": "https://github.com/Poggie-Teaching-Web-At-JAC/01-ready-player-one-ch-26/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Poggie-Teaching-Web-At-JAC/02-absolute-monopoly-ch-26.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

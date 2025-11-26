@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Your Fighter</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="./player-select.js" type="module" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Choose Your Fighter</h1>
+      <div class="character-grid">
+        <div class="character-card" data-player="one">
+          <div
+            class="avatar"
+            style="
+              background-image: url(../assets/player1.png);
+            "
+          ></div>
+          <h2>Player 1</h2>
+        </div>
+
+        <div class="character-card" data-player="two">
+          <div
+            class="avatar"
+            style="
+              background-image: url(../assets/eyeofcthulu.webp);
+            "
+          ></div>
+          <h2>Player 2</h2>
+        </div>
+
+        <!-- Guest -->
+        <div class="character-card guest">
+          <div class="avatar plus"></div>
+          <input type="text" placeholder="Guest Name" />
+          <input type="number" placeholder="Age" />
+          <label
+            >Resilience:
+            <input
+              type="number"
+              class="resilience"
+              min="0"
+              max="10"
+              value="1"
+            />
+          </label>
+          <label
+            >Exhaustion:
+            <input
+              type="number"
+              class="exhaustion"
+              min="0"
+              max="10"
+              value="1"
+            />
+          </label>
+          <label
+            >Defense:
+            <input type="number" class="defense" min="0" max="10" value="0" />
+          </label>
+        </div>
+      </div>
+      <button class="start-btn">Start Game</button>
+    </div>
+  </body>
+</html>

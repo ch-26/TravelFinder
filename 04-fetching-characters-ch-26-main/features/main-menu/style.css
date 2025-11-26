@@ -1,0 +1,27 @@
+/* Reset margins/padding */
+body {
+  margin: 0;
+  padding: 0;
+
+  /* Background image */
+  background-image: url(./assets/EntryPointImage.png); /* Replace with your image path */
+  background-size: cover; /* Makes image cover the whole screen */
+  background-repeat: no-repeat; /* Prevents tiling */
+  background-position: center; /* Centers the image */
+  height: 100vh; /* Full screen height */
+  color: white; /* Makes text visible on dark images */
+  text-align: center;
+}
+
+ button {
+  background: transparent;   /* No background color */
+  border: none;              /* Remove border */
+  padding: 0;                /* Remove extra space */
+  cursor: pointer;           /* Keep pointer on hover */
+  margin-top:55%;
+  margin-left: 10%;
+}
+img {
+  width: 50px;
+  height: 100px;
+}

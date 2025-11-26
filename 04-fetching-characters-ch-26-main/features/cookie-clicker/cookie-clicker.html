@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bake or be Baked</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <button id="go-to-selection">Choose Your Player</button>
+    <h1>Bake OR BE Baked</h1>
+    <div class="game-container">
+      <div class="player" id="PLAYER_ONE">
+        <h2>Player 1</h2>
+        <div class="cookie-count">TOTAL COOKIES: <span>1</span></div>
+        <div class="hp-bar">
+          <div class="hp-remaining" style="width: 100%"></div>
+          <div class="hp-lost" style="width: 0%"></div>
+        </div>
+
+        <div class="actions">
+          <button class="bake">Bake</button>
+          <button class="smack">Smack</button>
+          <button class="consume">Consume</button>
+        </div>
+      </div>
+
+      <div class="player" id="PLAYER_TWO">
+        <h2>Player 2</h2>
+        <div class="cookie-count">TOTAL COOKIES: <span>1</span></div>
+        <div class="hp-bar">
+          <div class="hp-remaining" style="width: 100%"></div>
+          <div class="hp-lost" style="width: 0%"></div>
+        </div>
+
+        <div class="actions">
+          <button class="bake">Bake</button>
+          <button class="smack">Smack</button>
+          <button class="consume">Consume</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

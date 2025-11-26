@@ -1,0 +1,219 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f0f0;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+    background: url("./assets/monopolyBackground.png") no-repeat center center fixed;
+  background-size: cover; /* makes it scale to fill the screen */
+}
+
+.container {
+  max-width: 900px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  color: white;
+}
+
+.character-grid {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.character-card {
+  background: rgba(255, 255, 255, 0.322);
+  border-radius: 10px;
+  padding: 1rem;
+  width: 250px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.character-card.selected {
+  background: #8d4d04c4;
+  border: 2px solid #e42323;
+}
+
+/* Base avatar box for all players */
+.character-card .avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Guest placeholder specifically */
+.character-card .avatar.plus {
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px dashed #777;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+/* The + sign overlay */
+.character-card .avatar.plus::after {
+  content: '+';
+  font-size: 2rem;
+  font-weight: bold;
+  color: #555;
+}
+
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.stats li {
+  font-size: 1.2rem;
+  margin: 0.3rem 0;
+}
+
+.character-card input,
+.character-card select {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.start-btn {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  background: rgb(61, 99, 38);
+  color: rgb(10, 10, 10);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.monopoly-game {
+  display: flex;
+  justify-content: space-between; /* spread evenly */
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.monopoly-game .player,
+.monopoly-game .npc {
+  flex: 0 0 20%; /* fixed width columns */
+}
+
+.monopoly-game .game-panel {
+  flex: 1; /* take remaining space */
+  text-align: center; /* center all text inside */
+}
+
+.monopoly-game .npc .avatar img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.monopoly-game {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.monopoly-game .player-card,
+.monopoly-game .npc,
+.monopoly-game .game-panel {
+  background: rgba(255, 255, 255, 0.322);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  font-size: 1rem;
+}
+
+.monopoly-game .player-card,
+.monopoly-game .npc {
+  width: 200px;
+  flex-shrink: 0;
+
+}
+
+.monopoly-game .player-icon,
+.monopoly-game .npc-icon {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.monopoly-game .stats,
+.monopoly-game .items {
+  margin-top: 1rem;
+}
+
+.monopoly-game .game-panel {
+  flex: 1;
+  min-width: 300px;
+}
+
+.monopoly-game .make-item {
+  display: block;
+  margin: 0 auto 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+ 
+.monopoly-game section {
+  margin-bottom: 2rem;
+}
+
+.monopoly-game h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.monopoly-game .price-control {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* <-- centers horizontally */
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+
+.monopoly-game .price-control button {
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+}
+
+.monopoly-game .speech-bubble {
+  background: rgba(255, 255, 255, 0.322);
+  padding: 0.5rem;
+  border-radius: 10px;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.monopoly-game .npc-name {
+  text-align: center;
+  font-weight: bold;
+}

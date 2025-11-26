@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Absolute Monopoly</title>
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./monopoly.js" type="module"></script>
+  </head>
+  <body>
+    <div class="container">
+      <button id="go-to-selection">Choose Your Player</button>
+
+      <h1>Absolute Monopoly</h1>
+
+      <div class="monopoly-game">
+        <!-- LEFT: Player Info -->
+        <div class="character-card player">
+          <div class="avatar"></div>
+          <h2>Player 1</h2>
+          <ul class="stats">
+            <li>Total Tools: <span id="tools">0</span></li>
+            <li>Funds: $<span id="funds">0.00</span></li>
+          </ul>
+        </div>
+
+        <!-- MIDDLE: Game Panel -->
+        <div class="character-card game-panel">
+          <button class="make-item start-btn">Make Tools</button>
+
+          <div class="business">
+            <h3>BUSINESS</h3>
+            <p>Unsold Inventory: <span id="inventory">0</span></p>
+            <p>Public Demand: <span id="demand">0 %</span></p>
+            <div class="price-control">
+              <label>Price per Tool:</label>
+              <button>-</button>
+              <span id="price">0.25</span>
+              <button>+</button>
+            </div>
+          </div>
+
+          <div class="manufacturing">
+            <h3>MANUFACTURING</h3>
+            <p>Tools per Second: <span id="tps">0</span></p>
+            <p>Metals Remaining: <span id="raw">1,000 ingots</span></p>
+            <button>Purchase Metals ($26)</button>
+            <p>Factories: <span id="factories">0</span></p>
+            <button>Purchase Factory ($50)</button>
+          </div>
+
+          <div class="marketing">
+            <h3>MARKETING</h3>
+            <p>Level: <span id="marketingLevel">1</span></p>
+            <p>Cost: <span id="marketingCost">$100</span></p>
+            <button id="marketingPurchase">Purchase Marketing ($50)</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: NPC -->
+        <div class="character-card npc">
+          <div class="avatar">
+            <img
+              src="https://art.pixilart.com/6b8fcbcb0d01835.png"
+              alt="Sassy NPC"
+            />
+          </div>
+          <div class="speech-bubble">Skill issue</div>
+          <p><strong>SASSY NPC</strong></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
