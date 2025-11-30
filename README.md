@@ -8,12 +8,12 @@ Project bio
 ## Resources 🔗
 
 API:
-
-- [Link to your chosen API](https://pokeapi.co/)
+I think I'll be using this following API for the plane apsect
+- [Link to your chosen API](https://rapidapi.com/farish978/api/flight-fare-search)
 
 Design Plans:
 
-- [Link to your Figma Designs]([https://www.figma.com/](https://www.figma.com/design/k91zWFJo35EprDL6YrUIdO/CARLOS-2490635-Web-1-section-1-fall-2025?node-id=0-1&t=yFGGirVlvKNv9EHS-1))
+- [Link to your Figma Designs](https://www.figma.com/design/k91zWFJo35EprDL6YrUIdO/CARLOS-2490635-Web-1-section-1-fall-2025?node-id=0-1&t=C85EFDLUJjtSkzlp-1)
 
 Additional Resources:
 
