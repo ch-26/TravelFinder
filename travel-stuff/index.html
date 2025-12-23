@@ -30,7 +30,7 @@
       type="search"
       id="from"
       name="from"
-      placeholder="Airport Code"
+      placeholder="Airport or City"
       autocomplete="off"
       required
     >
@@ -47,14 +47,24 @@
       type="search"
       id="to"
       name="to"
-      placeholder="Airport Code"
+      placeholder="Airport or City"
       autocomplete="off"
       required
     >
-    <ul class="suggestions" id="from-suggestions"></ul>
+    <ul class="suggestions" id="to-suggestions"></ul>
   </div>
 
 </form>
+<div class="day" id="day-section">
+  <label class="label">What day will you be leaving?</label>
+
+  <div class="day-box">
+    <input type="date" id="leave-date" required>
+  </div>
+
+   <button id="confirm-date" class="confirm-btn">Confirm</button>
+</div>
+
 
 </div>
 

@@ -145,3 +145,56 @@ body {
   background: #eef3ff;
 }
 
+/* Day section (initially hidden) */
+.day {
+  position: relative;
+  z-index: 1;
+  display: none; /* hidden until form fades out */
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Centered date box */
+.day-box {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.day-box input[type="date"] {
+  width: 260px;
+  height: 44px;
+  background: #7ea6ff;
+  border: none;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #000;
+  outline: none;
+  cursor: pointer;
+}
+
+.day-box input[type="date"]:focus {
+  box-shadow: 0 0 0 3px rgba(10, 51, 255, 0.35);
+}
+
+.confirm-btn {
+  margin-top: 20px;
+  background: #7ea6ff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.confirm-btn:hover {
+  transform: scale(1.08);
+}
+
+.confirm-btn:active {
+  transform: scale(0.95);
+}
+

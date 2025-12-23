@@ -26,6 +26,10 @@ $("#flightForm").on("submit", (e) => {
     alert("Invalid destination airport.");
     return;
   }
+
+  $("#flightForm").fadeOut(600, () => {
+    $("#day-section").fadeIn(600);
+  });
 });
 
 //got the airports info from openflights and trimmed the data into a json with a python script
@@ -54,7 +58,7 @@ fetch("../data/airports.json")
   .catch((err) => console.error("Failed to load airports:", err));
 
 function validateAirport(input) {
-  input = input.trim().toLowerCase();
+  input = input.toLowerCase();
 
   return airports.find((a) => a._search.includes(input));
 }
@@ -95,7 +99,7 @@ function showSuggestions(inputId, listId) {
 
 $(".suggestions").on("click", "li", function () {
   const code = $(this).data("code");
-  const $input = $(this).closest(".point").find("input");
+  const $input = $(this).closest(".point").children("input");
 
   $input.val(code);
   $(this).parent().hide();
@@ -103,3 +107,24 @@ $(".suggestions").on("click", "li", function () {
 
 $("#from").on("input", () => showSuggestions("#from", "#from-suggestions"));
 $("#to").on("input", () => showSuggestions("#to", "#to-suggestions"));
+
+let travelDate = null;
+$("#confirm-date").on("click", function () {
+  const dateStr = $("#leave-date").val();
+  if (!dateStr) {
+    alert("Please select a date before continuing.");
+    return;
+  }
+
+  const selected = new Date(dateStr);
+  const today = new Date();
+  if (selected <= today) {
+    alert("Please choose a date starting from tomorrow");
+    return;
+  }
+  if (!dateStr) {
+    alert("Please select a date before continuing.");
+    return;
+  }
+  $("#day-section").fadeOut(600);
+});
