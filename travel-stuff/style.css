@@ -1,0 +1,147 @@
+.scene {
+  width: 1200px;
+  margin: auto;
+}
+
+body {
+    padding: 0;
+    background: #a9c9f7;
+    font-family: "Arial", sans-serif;
+    overflow-x: hidden;
+}
+
+/* Cloud container */
+.cloud {
+  position: relative;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+}
+
+/* Cloud image behind */
+.cloud-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+  transform: scale(1.8); 
+  pointer-events: none;
+}
+
+/* Foreground content */
+.points {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+}
+
+/* Individual block */
+.point {
+    position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Labels */
+.label {
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+/* BIGGER BUTTONS */
+.box {
+  width: 240px;
+  height: 42px;
+  background: #7ea6ff;
+  border-radius: 6px;
+}
+
+/* Divider */
+.divider {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.point input {
+  width: 260px;
+  height: 44px;
+  background: #7ea6ff;
+  border: none;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: #000;
+  outline: none;
+}
+
+.point input::placeholder {
+  color: #1b1b1b;
+  opacity: 0.6;
+}
+
+.point input:focus {
+  box-shadow: 0 0 0 3px rgba(10, 51, 255, 0.35);
+}
+
+
+.submit-arrow {
+  background: none;
+  border: none;
+  font-size: 48px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px;
+  line-height: 1;
+}
+
+.submit-arrow:hover {
+  transform: scale(1.1);
+}
+
+.submit-arrow:active {
+  transform: scale(0.95);
+}
+.suggestions {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  background: #7ea6ff;
+  border-radius: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  display: none;
+  position: absolute;
+  width: 260px;
+  z-index: 10;
+
+  position: absolute;
+  top: 100%;          
+  left: 0;
+  width: 100%;
+
+  z-index: 9999;      
+  pointer-events: auto;
+}
+
+.suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background: #eef3ff;
+}
+

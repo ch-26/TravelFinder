@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+        <script
+      src="https://code.jquery.com/jquery-3.7.1.js"
+      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="./main.js" type="module"></script>
+</head>
+<body>
+
+  <div class="scene">
+
+  <div class="cloud">
+
+    <!-- cloud image layer -->
+    <img src="https://pngimg.com/uploads/cloud/cloud_PNG112142.png" class="cloud-img" alt="cloud background">
+
+    <!-- content layer -->
+    <form class="points" id="flightForm">
+
+  <div class="point">
+    <label class="label" for="from">STARTING POINT</label>
+    <input
+      type="search"
+      id="from"
+      name="from"
+      placeholder="Airport Code"
+      autocomplete="off"
+      required
+    >
+    <ul class="suggestions" id="from-suggestions"></ul>
+  </div>
+
+   <button type="submit" class="divider submit-arrow" aria-label="Search route">
+    →
+  </button>
+
+  <div class="point">
+    <label class="label" for="to">ENDING POINT</label>
+    <input
+      type="search"
+      id="to"
+      name="to"
+      placeholder="Airport Code"
+      autocomplete="off"
+      required
+    >
+    <ul class="suggestions" id="from-suggestions"></ul>
+  </div>
+
+</form>
+
+</div>
+
+
+</body>
+</html>

@@ -59,7 +59,7 @@ body {
 }
 
 /* Individual cloud positions */
-.cloud1 { top: 10px; left: 40px; }
+.cloud1 { top: 7%; left: 20%;}
 .cloud2 { top: 30px; right: 60px; }
 .cloud3 { top: 200px; left: -40px; }
 .cloud4 { top: 250px; right: -60px; }
