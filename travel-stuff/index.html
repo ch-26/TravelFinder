@@ -1,73 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Travel Tracker</title>
-    <link rel="stylesheet" href="./style.css">
-        <script
-      src="https://code.jquery.com/jquery-3.7.1.js"
-      integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
-      crossorigin="anonymous"
-    ></script>
-    <script defer src="./main.js" type="module"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Tracker</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"></script>
+  <script defer src="./main.js" type="module"></script>
 </head>
+
 <body>
 
   <div class="scene">
 
-  <div class="cloud">
+    <div class="cloud">
 
-    <!-- cloud image layer -->
-    <img src="https://pngimg.com/uploads/cloud/cloud_PNG112142.png" class="cloud-img" alt="cloud background">
+      <!-- cloud image layer -->
+      <img src="https://pngimg.com/uploads/cloud/cloud_PNG112142.png" class="cloud-img" alt="cloud background">
 
-    <!-- content layer -->
-    <form class="points" id="flightForm">
+      <!-- content layer -->
+      <form class="points" id="flightForm">
 
-  <div class="point">
-    <label class="label" for="from">STARTING POINT</label>
-    <input
-      type="search"
-      id="from"
-      name="from"
-      placeholder="Airport or City"
-      autocomplete="off"
-      required
-    >
-    <ul class="suggestions" id="from-suggestions"></ul>
-  </div>
+        <div class="point">
+          <label class="label" for="from">STARTING POINT</label>
+          <input type="search" id="from" name="from" placeholder="Airport or City" autocomplete="off" required>
+          <ul class="suggestions" id="from-suggestions"></ul>
+        </div>
 
-   <button type="submit" class="divider submit-arrow" aria-label="Search route">
-    →
-  </button>
+        <button type="submit" class="divider submit-arrow" aria-label="Search route">
+          →
+        </button>
 
-  <div class="point">
-    <label class="label" for="to">ENDING POINT</label>
-    <input
-      type="search"
-      id="to"
-      name="to"
-      placeholder="Airport or City"
-      autocomplete="off"
-      required
-    >
-    <ul class="suggestions" id="to-suggestions"></ul>
-  </div>
+        <div class="point">
+          <label class="label" for="to">ENDING POINT</label>
+          <input type="search" id="to" name="to" placeholder="Airport or City" autocomplete="off" required>
+          <ul class="suggestions" id="to-suggestions"></ul>
+        </div>
 
-</form>
-<div class="day" id="day-section">
-  <label class="label">What day will you be leaving?</label>
+      </form>
 
-  <div class="day-box">
-    <input type="date" id="leave-date" required>
-  </div>
+      <div class="day" id="day-section">
+        <label class="label">What day will you be leaving?</label>
 
-   <button id="confirm-date" class="confirm-btn">Confirm</button>
-</div>
+        <div class="day-box">
+          <input type="date" id="leave-date" required>
+        </div>
 
+        <button id="confirm-date" class="confirm-btn">Confirm</button>
+      </div>
+      <div id="results" class="results"></div>
 
-</div>
+      <section id="forecast-section" style="display:none;">
+        <h2>5-Day Forecast For Destination</h2>
+        <div id="forecast-cards"></div>
+      </section>
+
+      <p class="flight-disclaimer">This site only supports direct flight requests.</p>
+    </div>
 
 
 </body>
+
 </html>

@@ -1,3 +1,11 @@
+import { fetchFlights } from "../services/flight-api.js";
+import { fetchLocationKey, fetchForecast } from "../services/weather-api.js";
+import { validateAirport, searchAirports } from "../utils/airport-utils.js";
+
+let startAirport = null;
+let endAirport = null;
+
+//Location search
 $("#flightForm").on("submit", (e) => {
   e.preventDefault();
 
@@ -14,8 +22,8 @@ $("#flightForm").on("submit", (e) => {
     return;
   }
 
-  const startAirport = validateAirport(starting);
-  const endAirport = validateAirport(ending);
+  startAirport = validateAirport(starting);
+  endAirport = validateAirport(ending);
 
   if (!startAirport) {
     alert("Invalid starting airport.");
@@ -35,7 +43,7 @@ $("#flightForm").on("submit", (e) => {
 //got the airports info from openflights and trimmed the data into a json with a python script
 let airports = [];
 
-fetch("../data/airports.json")
+fetch("../constants/airports.json")
   .then((res) => res.json())
   .then((data) => {
     airports = data;
@@ -57,17 +65,7 @@ fetch("../data/airports.json")
   })
   .catch((err) => console.error("Failed to load airports:", err));
 
-function validateAirport(input) {
-  input = input.toLowerCase();
-
-  return airports.find((a) => a._search.includes(input));
-}
-
-function searchAirports(query, limit = 5) {
-  query = query.toLowerCase();
-  return airports.filter((a) => a._search.includes(query)).slice(0, limit);
-}
-
+///what makes suggestions appear
 function showSuggestions(inputId, listId) {
   const query = $(inputId).val().trim();
   const suggestionList = $(listId);
@@ -108,8 +106,8 @@ $(".suggestions").on("click", "li", function () {
 $("#from").on("input", () => showSuggestions("#from", "#from-suggestions"));
 $("#to").on("input", () => showSuggestions("#to", "#to-suggestions"));
 
-let travelDate = null;
-$("#confirm-date").on("click", function () {
+//stuff that happens when date is confirmed
+$("#confirm-date").on("click", async function () {
   const dateStr = $("#leave-date").val();
   if (!dateStr) {
     alert("Please select a date before continuing.");
@@ -122,9 +120,101 @@ $("#confirm-date").on("click", function () {
     alert("Please choose a date starting from tomorrow");
     return;
   }
-  if (!dateStr) {
-    alert("Please select a date before continuing.");
+
+  $("#day-section").fadeOut(600);
+  $("#results").fadeIn(600);
+
+  //flight api calls
+  const flights = await fetchFlights(
+    startAirport.code,
+    endAirport.code,
+    dateStr
+  );
+  renderFlights(flights);
+
+  //weather api calls
+  const cityName = endAirport.city;
+  const locationKey = await fetchLocationKey(cityName);
+  if (!locationKey) {
+    console.error("No location key found");
     return;
   }
-  $("#day-section").fadeOut(600);
+
+  const forecast = await fetchForecast(locationKey);
+  if (!forecast) {
+    console.error("No forecast found");
+    return;
+  }
+
+  const match = forecast.find((day) => day.Date.startsWith(dateStr));
+  if (match) {
+    const weatherCode = match.Day.Icon;
+  }
+
+  if (forecast) {
+    renderForecast(forecast);
+  }
 });
+
+//what makes the flights info appear
+function renderFlights(flights) {
+  const container = $("#results");
+
+  container.empty();
+
+  if (flights.length === 0) {
+    container.append(
+      "<p>No flights found for this date or a non-direct flight</p>"
+    );
+    return;
+  }
+
+  flights.forEach((f) => {
+    container.append(
+      `<div class="flight-card">
+        <h3>${f.airline?.name || "Unknown Airline"} — ${
+        f.flight?.iata || "N/A"
+      }</h3>
+
+        <p><strong>Departure:</strong> 
+          ${f.departure?.airport || "Unknown"} 
+          at ${f.departure?.scheduled || "N/A"}
+        </p>
+
+        <p><strong>Arrival:</strong> 
+          ${f.arrival?.airport || "Unknown"} 
+          at ${f.arrival?.scheduled || "N/A"}
+        </p>
+
+        <p><strong>Status:</strong> ${f.flight_status || "Unknown"}</p>
+      </div>`
+    );
+  });
+}
+
+//what makes the forecast appear
+function renderForecast(forecastArray) {
+  const section = $("#forecast-section");
+  const container = $("#forecast-cards");
+
+  container.empty();
+
+  forecastArray.forEach((day) => {
+    const date = new Date(day.Date).toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
+
+    container.append(`
+      <div class="forecast-card">
+        <h4>${date}</h4>
+        <p>${day.Day.IconPhrase}</p>
+        <p>High: ${day.Temperature.Maximum.Value}°</p>
+        <p>Low: ${day.Temperature.Minimum.Value}°</p>
+      </div>
+    `);
+  });
+
+  section.fadeIn(600);
+}
