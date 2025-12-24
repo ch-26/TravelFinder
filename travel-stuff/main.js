@@ -22,8 +22,8 @@ $("#flightForm").on("submit", (e) => {
     return;
   }
 
-  startAirport = validateAirport(starting);
-  endAirport = validateAirport(ending);
+  startAirport = validateAirport(starting, airports);
+  endAirport = validateAirport(ending, airports);
 
   if (!startAirport) {
     alert("Invalid starting airport.");
@@ -75,7 +75,7 @@ function showSuggestions(inputId, listId) {
     return;
   }
 
-  const matches = searchAirports(query);
+  const matches = searchAirports(query, 5, airports);
 
   if (matches.length === 0) {
     suggestionList.hide();
