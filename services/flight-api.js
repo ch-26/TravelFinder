@@ -8,8 +8,8 @@ export async function fetchFlights(starting, ending, dateStr) {
     }
 
     const url =
-      `https://api.aviationstack.com/v1/${endpoint}?access_key=9b4167529628180d1eb5e35fc3610511` +
-      `&dep_iata=${starting}` +
+      `/api/${endpoint}?` +
+      `dep_iata=${starting}` +
       `&arr_iata=${ending}` +
       `&date=${dateStr}`;
 
