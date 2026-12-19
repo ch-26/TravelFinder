@@ -24,4 +24,3 @@ Use Node.js 22.13 or newer. The server uses built-in Node modules. The front end
 
 The browser calls the Node server under `/api/`. Only the server sends credentials to providers. GitHub Pages can host a portfolio linking to this repository, but live searches require a Node host. Set both keys in the host’s environment, run `node server.mjs`, and set `HOST=0.0.0.0` if required. The server honors `PORT` and defaults to 3000. Configure rate limits on `/api/` before public deployment to protect the API quotas.
 
-[View the original Figma design](https://www.figma.com/design/k91zWFJo35EprDL6YrUIdO/CARLOS-2490635-Web-1-section-1-fall-2025?node-id=0-1)
